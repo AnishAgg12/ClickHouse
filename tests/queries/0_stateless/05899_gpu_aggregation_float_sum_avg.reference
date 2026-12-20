@@ -1,0 +1,36 @@
+- without keys
+device ok
+device ok
+device ok
+device ok
+device ok
+- with keys, --gpu_aggregation_hash_table 1
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+- with keys, --gpu_aggregation_hash_table 0
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+device ok
+- in the order of the keys
+device ok
+device ok
+device ok
