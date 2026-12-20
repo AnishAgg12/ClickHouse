@@ -147,8 +147,8 @@ workflow = Workflow.Config(
         ],
         # The other cross-compiled builds run in the merge queue, see `MERGE_QUEUE_SPECIAL_BUILD_TYPES`.
         *[
-            # TEST PATCH: `Code Review` is disabled below, drop it from the gate. Do not commit.
-            # job.set_run_after(CORE_BLOCKING_JOB_NAMES + [JobNames.CODE_REVIEW])
+            # TEST PATCH: `Code Review` is disabled below, so drop it from the gate; the original
+            # gate was `set_run_after(CORE_BLOCKING_JOB_NAMES + [JobNames.CODE_REVIEW])`. Do not commit.
             job.set_run_after(CORE_BLOCKING_JOB_NAMES)
             for job in SPECIAL_BUILD_JOBS_EXCEPT_WINDOWS
         ],
@@ -319,8 +319,8 @@ workflow = Workflow.Config(
         # Opt-in (filtered unless labeled `ci-toolchain`), but gated like the other builds so a
         # giant PGO+BOLT build is not spent while the review is red.
         *[
-            # TEST PATCH: `Code Review` is disabled below; gate like the other builds instead. Do not commit.
-            # job.set_run_after([JobNames.CODE_REVIEW])
+            # TEST PATCH: `Code Review` is disabled below, so gate like the other builds instead; the
+            # original gate was `set_run_after([JobNames.CODE_REVIEW])`. Do not commit.
             job.set_run_after(BUILD_GATE_JOBS)
             for job in JobConfigs.toolchain_build_jobs
         ],
