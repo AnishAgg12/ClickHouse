@@ -119,6 +119,12 @@ workflow = Workflow.Config(
         # TEST PATCH: code review job disabled while routing CI onto the pr-test-*
         # canary pools. Do not commit.
         # JobConfigs.code_review.set_run_after(CODE_REVIEW_BLOCKING_JOBS),
+        # TEST PATCH: `CH Inc sync` status job depends on the disabled `Code Review`
+        # job, so it is disabled too while routing CI onto the pr-test-* canary pools.
+        # Do not commit.
+        # JobConfigs.set_sync_status_job.set_run_after(
+        #     [JobNames.STYLE_CHECK, JobNames.CODE_REVIEW]
+        # ),
         JobConfigs.docs_job_mintlify,
         JobConfigs.fast_test,
         # TEST PATCH: mac job disabled while routing CI onto the pr-test-* canary
